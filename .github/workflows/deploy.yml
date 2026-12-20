@@ -22,7 +22,9 @@ jobs:
         with:
           context: ./app
           push: true
-          tags: somanathks/handson-app:latest
+          tags: |
+            somanathks/handson-app:${{ github.sha }}
+            somanathks/handson-app:latest
 
   deploy:
     needs: build-and-push
@@ -33,4 +35,7 @@ jobs:
 
       - name: Deploy with Helm
         run: |
-          helm upgrade --install handson ./charts/handson-app
+          helm upgrade --install handson ./charts/handson-app \
+            --set app.tag=${{ github.sha }} \
+            --set postgres.password=${{ secrets.DB_PASSWORD }} \
+            --wait --timeout 3m
