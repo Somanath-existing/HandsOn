@@ -1,0 +1,17 @@
+USER-SUPPLIED VALUES:
+alertmanager:
+  alertmanagerSpec:
+    resources:
+      requests:
+        memory: 64Mi
+grafana:
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+prometheus:
+  prometheusSpec:
+    resources:
+      requests:
+        cpu: 100m
+        memory: 256Mi
