@@ -1,0 +1,17 @@
+app:
+  name: handson-app
+  image: somanathks/handson-app
+  tag: latest
+  port: 3000
+  replicas: 1
+
+postgres:
+  image: postgres:15-alpine
+  port: 5432
+  user: postgres
+  password: changeme123
+  database: handsondb
+
+ingress:
+  enabled: true
+  host: handson.local
