@@ -1,0 +1,21 @@
+{
+  "title": "HandsOn Service Health",
+  "uid": "handson-service-health",
+  "schemaVersion": 39,
+  "time": {"from": "now-1h", "to": "now"},
+  "refresh": "10s",
+  "panels": [
+    {"id":1,"type":"timeseries","title":"Pod restarts","gridPos":{"x":0,"y":0,"w":12,"h":8},
+     "datasource":{"type":"prometheus","uid":"prometheus"},
+     "targets":[{"expr":"sum by (pod) (kube_pod_container_status_restarts_total{namespace=\"default\"})","legendFormat":"{{pod}}"}]},
+    {"id":2,"type":"timeseries","title":"Pod ready (1 = ready)","gridPos":{"x":12,"y":0,"w":12,"h":8},
+     "datasource":{"type":"prometheus","uid":"prometheus"},
+     "targets":[{"expr":"kube_pod_status_ready{namespace=\"default\",condition=\"true\"}","legendFormat":"{{pod}}"}]},
+    {"id":3,"type":"timeseries","title":"App CPU (cores)","gridPos":{"x":0,"y":8,"w":12,"h":8},
+     "datasource":{"type":"prometheus","uid":"prometheus"},
+     "targets":[{"expr":"sum by (pod) (rate(container_cpu_usage_seconds_total{namespace=\"default\",container!=\"\"}[2m]))","legendFormat":"{{pod}}"}]},
+    {"id":4,"type":"logs","title":"App logs (Loki)","gridPos":{"x":12,"y":8,"w":12,"h":8},
+     "datasource":{"type":"loki","uid":"P8E80F9AEF21F6940"},
+     "targets":[{"expr":"{namespace=\"default\", app=\"handson-app\"}"}]}
+  ]
+}
