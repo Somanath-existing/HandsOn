@@ -1,0 +1,7 @@
+2026-12-20T08:15:41Z T0 TRIGGER: busy-loop inside handson-app-5c7ddb9944-pvgfp (limit is 300m CPU)
+2026-12-20T08:18:34Z ALERT FIRING: HighCPUUsage
+2026-12-20T08:18:34Z MITIGATION: restarting pod to kill stress processes
+pod "handson-app-5c7ddb9944-pvgfp" deleted from default namespace
+Waiting for deployment "handson-app" rollout to finish: 0 of 1 updated replicas are available...
+deployment "handson-app" successfully rolled out
+2026-12-20T08:18:49Z RECOVERED

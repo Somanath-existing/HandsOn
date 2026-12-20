@@ -1,0 +1,14 @@
+2026-12-20T07:57:46Z T0 TRIGGER: injecting invalid startup command into handson-app
+deployment.apps/handson-app patched
+2026-12-20T07:59:38Z ALERT FIRING: PodCrashLoopBackOff
+2026-12-20T07:59:59Z ALERT FIRING: PodCrashLooping
+NAME                           READY   STATUS             RESTARTS      AGE
+handson-app-57c4c97bbb-978l9   0/1     CrashLoopBackOff   4 (44s ago)   2m13s
+handson-app-5c7ddb9944-pvgfp   1/1     Running            0             7m7s
+2026-12-20T07:59:59Z MITIGATION: rolling back
+deployment.apps/handson-app rolled back
+deployment "handson-app" successfully rolled out
+2026-12-20T07:59:59Z RECOVERED
+NAME                           READY   STATUS        RESTARTS      AGE
+handson-app-57c4c97bbb-978l9   0/1     Terminating   4 (45s ago)   2m14s
+handson-app-5c7ddb9944-pvgfp   1/1     Running       0             7m8s

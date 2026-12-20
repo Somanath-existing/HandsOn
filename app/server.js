@@ -12,6 +12,7 @@ const pool = new Pool({
   database: process.env.DB_NAME || 'handsondb',
 });
 
+pool.on('error', (err) => console.error('Idle DB client error:', err.message));
 app.use(express.json());
 
 app.get('/health', async (req, res) => {
